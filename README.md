@@ -17,14 +17,15 @@ https://test-lms.artistanbul.io/
 
 # Installation
 
-tutor için:
+## Tutor için:
 
-temayı env/build/openedx/themes/ klasörüne attıktan sonra tutor images build openedx ile build al. Yeni image ile tekrardan başlatın tutor local start -d. Sonra temayı aktif etmek için tutor local do settheme tema-ismi kullan.
+temayı `env/build/openedx/themes/` klasörüne attıktan sonra `tutor images build openedx` ile build al. Yeni bir image ile tekrardan başlat `tutor local start -d` sonra temayı aktif etmek için `tutor local do settheme tema-ismi` kullan.
 
-devstack için:
+## Devstack için:
 
-temayı devstack/edx-platform/themes klasörüne at,
-devstack.py dosyasında
+temayı `devstack/edx-platform/themes` klasörüne at.
+**devstack.py** dosyasında:
+```
 #from .common import _make_mako_template_dirs
 #ENABLE_COMPREHENSIVE_THEMING = True
 #COMPREHENSIVE_THEME_DIRS = [
@@ -32,7 +33,9 @@ devstack.py dosyasında
 #]
 #TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 #derive_settings(__name__)
-yorum kısmını normale al
+```
+yorum kısmını normale al.
+```
 from .common import _make_mako_template_dirs
 ENABLE_COMPREHENSIVE_THEMING = True
 COMPREHENSIVE_THEME_DIRS = [
@@ -40,10 +43,13 @@ COMPREHENSIVE_THEME_DIRS = [
 ]
 TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 derive_settings(__name__)
-Üstteki görünümdeki gibi,
-
-Sonrasında
+```
+Üstteki gibi olmalı.
+Sonra:
+```
 make dev.static.lms
 make lms-restart
+```
 
-Sonrasında admin panel'den site themes kısmından add kısmından tema isimlerini ekleyebilirsin. Örneğin "dark-theme" veya "red-theme" veya "my-theme" 
+Sonra ***admin panel***'den ***site themes*** kısmında ***add*** ile tema ekle. 
+Örneğin "dark-theme" veya "red-theme" veya "my-theme" 
