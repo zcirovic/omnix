@@ -1,6 +1,17 @@
-# OmniKampus-Theme-2
+# OmniKampus-Izmir
 
 
+# Screenshot 1
+
+<h1 align="center">
+  <img alt="Volume1" title="#React tetris desktop" src="./images/2.png" />
+</h1>
+
+# Screenshot 2
+
+<h1 align="center">
+  <img alt="Volume2 " title="#React tetris desktop" src="./images/1.png" />
+</h1>
 
 ## Getting started
 
