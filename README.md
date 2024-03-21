@@ -9,7 +9,7 @@
 
 # Description
 
-Ege'in eşsiz güzellikteki yeşil görünümünden ilham alınarak tasarlanan bu tema, doğanın en natural ve sade halini yansıtmaktadır.
+Inspired by the uniquely green Aegean landscape, this theme reflects nature in its most natural and simple form.
 
 # Demo
 
@@ -17,14 +17,14 @@ https://test-lms.artistanbul.io/
 
 # Installation
 
-## Tutor için:
+## For Tutor:
 
-temayı `env/build/openedx/themes/` klasörüne attıktan sonra `tutor images build openedx` ile build al. Yeni bir image ile tekrardan başlat `tutor local start -d` sonra temayı aktif etmek için `tutor local do settheme tema-ismi` kullan.
+After adding the theme to the `env/build/openedx/themes/` folder, build with `tutor images build openedx`. Reboot with a new image `tutor local start -d` then use `tutor local do settheme theme-name` to activate the theme.
 
-## Devstack için:
+## For Devstack:
 
-temayı `devstack/edx-platform/themes` klasörüne at.
-**devstack.py** dosyasında:
+Add the theme to the `devstack/edx-platform/themes` folder.
+in **devstack.py**
 ```
 #from .common import _make_mako_template_dirs
 #ENABLE_COMPREHENSIVE_THEMING = True
@@ -34,7 +34,7 @@ temayı `devstack/edx-platform/themes` klasörüne at.
 #TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 #derive_settings(__name__)
 ```
-yorum kısmını normale al.
+remove comments.
 ```
 from .common import _make_mako_template_dirs
 ENABLE_COMPREHENSIVE_THEMING = True
@@ -44,12 +44,12 @@ COMPREHENSIVE_THEME_DIRS = [
 TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 derive_settings(__name__)
 ```
-Üstteki gibi olmalı.
-Sonra:
+It should look like above.
+After that:
 ```
 make dev.static.lms
 make lms-restart
 ```
 
-Sonra ***admin panel***'den ***site themes*** kısmında ***add*** ile tema ekle. 
-Örneğin "dark-theme" veya "red-theme" veya "my-theme" 
+Then add the theme with ***add*** in ***site themes*** from ***admin panel***. 
+For example "dark-theme" or "red-theme" or "my-theme" 
