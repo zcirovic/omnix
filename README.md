@@ -24,6 +24,7 @@ After adding the theme to the `env/build/openedx/themes/` folder, build with `tu
 ## For Devstack:
 
 Add the theme to the `devstack/edx-platform/themes` folder.
+
 in **devstack.py**
 ```
 #from .common import _make_mako_template_dirs
@@ -45,6 +46,7 @@ TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 derive_settings(__name__)
 ```
 It should look like above.
+
 After that:
 ```
 make dev.static.lms
@@ -52,4 +54,5 @@ make lms-restart
 ```
 
 Then add the theme with ***add*** in ***site themes*** from ***admin panel***. 
+
 For example "dark-theme" or "red-theme" or "my-theme" 
