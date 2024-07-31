@@ -1,6 +1,5 @@
 # OmniKampus Ege
 
-
 # Screenshot
 
 <h1 align="center">
@@ -26,6 +25,7 @@ After adding the theme to the `env/build/openedx/themes/` folder, build with `tu
 Add the theme to the `devstack/edx-platform/themes` folder.
 
 in **devstack.py**
+
 ```
 #from .common import _make_mako_template_dirs
 #ENABLE_COMPREHENSIVE_THEMING = True
@@ -35,7 +35,9 @@ in **devstack.py**
 #TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 #derive_settings(__name__)
 ```
+
 remove comments.
+
 ```
 from .common import _make_mako_template_dirs
 ENABLE_COMPREHENSIVE_THEMING = True
@@ -45,14 +47,22 @@ COMPREHENSIVE_THEME_DIRS = [
 TEMPLATES[1]["DIRS"] = _make_mako_template_dirs
 derive_settings(__name__)
 ```
+
 It should look like above.
 
 After that:
+
 ```
 make dev.static.lms
 make lms-restart
 ```
 
-Then add the theme with ***add*** in ***site themes*** from ***admin panel***. 
+Then add the theme with **_add_** in **_site themes_** from **_admin panel_**.
 
-For example "dark-theme" or "red-theme" or "my-theme" 
+For example "dark-theme" or "red-theme" or "my-theme"
+
+## Open edX Tested Versions:
+
+- Palm
+- Quince
+- Redwood
