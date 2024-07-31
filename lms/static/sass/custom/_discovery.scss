@@ -137,6 +137,7 @@
     box-shadow: none;
     border-top: 2px solid $border;
     transition: all 0.25s;
+    margin: 0;
 
     &.open-filter {
       max-width: 300px;
