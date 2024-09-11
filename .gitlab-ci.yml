@@ -7,9 +7,11 @@ test job:   # This job runs in the test stage.
     - echo "Running tests"
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-
+  tags:
+    - runner-k8s
 include: 
   - template: Jobs/SAST.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/Secret-Detection.gitlab-ci.yml
   - template: Security/SAST-IaC.gitlab-ci.yml
+
