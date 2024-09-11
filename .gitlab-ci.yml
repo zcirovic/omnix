@@ -1,8 +1,8 @@
 stages:          # List of stages for jobs, and their order of execution
-  - security
+  - test
 
 test job:   # This job runs in the test stage.
-  stage: security   
+  stage: test   
   script:
     - echo "Running tests"
   rules:
