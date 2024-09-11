@@ -1,0 +1,15 @@
+stages:          # List of stages for jobs, and their order of execution
+  - security
+
+test job:   # This job runs in the test stage.
+  stage: security   
+  script:
+    - echo "Running tests"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+include: 
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - template: Security/SAST-IaC.gitlab-ci.yml
