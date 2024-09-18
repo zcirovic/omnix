@@ -74,7 +74,7 @@ from openedx.core.djangoapps.site_configuration import helpers as configuration_
                     <div class="omni-language-button" id="js-omni-language-button">
                         % for language in languages:
                             % if language[0] == LANGUAGE_CODE:
-                                <span class="button-language-name">${language.name}</span>
+                                <span class="button-language-name">${ "Türkçe" if language.name == "Türkçe (Türkiye)" else language[1] }</span>
                             % endif
                         % endfor
                     </div>
@@ -94,12 +94,12 @@ from openedx.core.djangoapps.site_configuration import helpers as configuration_
                                     % if language[0] == LANGUAGE_CODE:
                                         <li class="language-item">
                                             <input type="radio" id="code_${language.code}" name="set_langugae" value="${language.code}" checked>
-                                            <label class="checked" for="code_${language.code}">${language.name}</label>
+                                            <label class="checked" for="code_${language.code}">${ "Türkçe" if language.name == "Türkçe (Türkiye)" else language[1] }</label>
                                         </li>
                                     % else:
                                         <li class="language-item">
                                             <input type="radio" id="code_${language.code}" name="set_langugae" value="${language.code}">
-                                            <label for="code_${language.code}">${language.name}</label>
+                                            <label for="code_${language.code}">${ "Türkçe" if language.name == "Türkçe (Türkiye)" else language[1] }</label>
                                         </li>
                                     % endif
                                 % endfor
