@@ -25795,3 +25795,21 @@ msgstr "Destinasyonlar"
 
 msgid "Experiences"
 msgstr "Deneyimler"
+
+msgid "The freedom"
+msgstr "Özgür"
+
+msgid "to study"
+msgstr "öğrenim"
+
+msgid "Online"
+msgstr "Çevrimiçi"
+
+msgid "Highlighted Courses"
+msgstr "Öne Çıkan Kurslar"
+
+msgid "Explore our catalog"
+msgstr "Keşfet"
+
+msgid "courses to discover, learn, progress and succeed"
+msgstr "kursları keşfet, öğren, ilerle ve başarılı ol"
