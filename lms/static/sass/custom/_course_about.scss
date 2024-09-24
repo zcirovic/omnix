@@ -46,14 +46,14 @@
           margin-top: 100px;
 
           a.instructor-info-action {
-            color: $color-2;
+            color: $color-1;
             float: none;
             margin: 0;
             margin-top: 10px;
 
             &:hover {
               color: $text-white;
-              background-color: $color-2;
+              background-color: $color-1;
             }
           }
         }
@@ -63,7 +63,7 @@
           padding: 0 20px;
 
           a {
-            color: $color-2;
+            color: $color-1;
           }
 
           h2,
