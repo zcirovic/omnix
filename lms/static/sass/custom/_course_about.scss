@@ -46,14 +46,14 @@
           margin-top: 100px;
 
           a.instructor-info-action {
-            color: $color-2;
+            color: $color-1;
             float: none;
             margin: 0;
             margin-top: 10px;
 
             &:hover {
               color: $text-white;
-              background-color: $color-2;
+              background-color: $color-1;
             }
           }
         }
@@ -63,7 +63,7 @@
           padding: 0 20px;
 
           a {
-            color: $color-2;
+            color: $color-1;
           }
 
           h2,
@@ -122,7 +122,7 @@
 
               &.register {
                 padding: 10px 15px;
-                background-color: $color-2;
+                background-color: $color-1;
                 border-radius: 3px;
                 color: $text-white;
                 font-weight: 600;
@@ -134,7 +134,7 @@
                 margin: 0;
               }
               strong {
-                background-color: $color-2;
+                background-color: $color-1;
                 padding: 10px 15px;
                 border-radius: 5px;
                 color: $text-white;
