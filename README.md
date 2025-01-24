@@ -12,7 +12,7 @@ Inspired by the uniquely green Aegean landscape, this theme reflects nature in i
 
 # Demo
 
-https://test-lms.artistanbul.io/
+https://demo.omnikampus.com/
 
 # Installation
 
