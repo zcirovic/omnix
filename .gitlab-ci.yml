@@ -15,7 +15,6 @@ include:
   - template: Jobs/Secret-Detection.gitlab-ci.yml
   - template: Security/SAST-IaC.gitlab-ci.yml
   - template: Jobs/Code-Quality.gitlab-ci.yml
-  - template: DAST.latest.gitlab-ci.yml
   - template: Jobs/Code-Intelligence.gitlab-ci.yml
   - template: Security/DAST.latest.gitlab-ci.yml
-  - template: DAST-API.latest.gitlab-ci.yml
+  - template: Security/DAST-API.latest.gitlab-ci.yml
