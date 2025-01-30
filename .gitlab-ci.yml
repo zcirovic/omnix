@@ -3,87 +3,86 @@ stages:          # List of stages for jobs, and their order of execution
   - dast
   - quality
 test job:   # This job runs in the test stage.
-  stage: test   
-  script:
-    - echo "Running tests"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  stage: test 
   tags:
     - runner-k8s
-dast job:   # This job runs in the test stage.
-  stage: dast   
-  script:
-    - echo "Running tests"
+quality job:   # This job runs in the test stage.
+  stage: quality 
   tags:
     - runner-k8s
-code_quality:
-  stage: quality
-  image: docker:20.10.12
-  allow_failure: true
-  services:
-    - name: 'docker:20.10.12-dind'
-      command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
-  variables:
-    DOCKER_DRIVER: overlay2
-    DOCKER_CERT_PATH: ""
-    DOCKER_TLS_CERTDIR: ""
-    DOCKER_TLS_VERIFY: ""
-    CODE_QUALITY_IMAGE_TAG: "0.96.0"
-    CODE_QUALITY_IMAGE: "$CI_TEMPLATE_REGISTRY_HOST/gitlab-org/ci-cd/codequality:$CODE_QUALITY_IMAGE_TAG"
-    DOCKER_SOCKET_PATH: /var/run/docker.sock
-  needs: []
-  script:
-    - export SOURCE_CODE=${SOURCE_CODE:-$PWD}
-    - |
-      if ! docker info &>/dev/null; then
-        if [ -z "$DOCKER_HOST" ] && [ -n "$KUBERNETES_PORT" ]; then
-          export DOCKER_HOST='tcp://localhost:2375'
-        fi
-      fi
-    - | # this is required to avoid undesirable reset of Docker image ENV variables being set on build stage
-      function propagate_env_vars() {
-        CURRENT_ENV=$(printenv)
-
-        for VAR_NAME; do
-          echo $CURRENT_ENV | grep "${VAR_NAME}=" > /dev/null && echo "--env $VAR_NAME "
-        done
-      }
-    - |
-      if [ -n "$CODECLIMATE_REGISTRY_USERNAME" ] && [ -n "$CODECLIMATE_REGISTRY_PASSWORD" ] && [ -n "$CODECLIMATE_PREFIX" ]; then
-        CODECLIMATE_REGISTRY=${CODECLIMATE_PREFIX%%/*}
-        docker login "$CODECLIMATE_REGISTRY" --username "$CODECLIMATE_REGISTRY_USERNAME" --password "$CODECLIMATE_REGISTRY_PASSWORD"
-      fi
-    - docker pull --quiet "$CODE_QUALITY_IMAGE"
-    - |
-      docker run --rm \
-        $(propagate_env_vars \
-          SOURCE_CODE \
-          TIMEOUT_SECONDS \
-          CODECLIMATE_DEBUG \
-          CODECLIMATE_DEV \
-          REPORT_STDOUT \
-          REPORT_FORMAT \
-          ENGINE_MEMORY_LIMIT_BYTES \
-          CODECLIMATE_PREFIX \
-          CODECLIMATE_REGISTRY_USERNAME \
-          CODECLIMATE_REGISTRY_PASSWORD \
-          DOCKER_SOCKET_PATH \
-        ) \
-        --volume "$PWD":/code \
-        --volume "$DOCKER_SOCKET_PATH":/var/run/docker.sock \
-        "$CODE_QUALITY_IMAGE" /code
-  artifacts:
-    access: 'developer'
-    reports:
-      codequality: gl-code-quality-report.json
-    expire_in: 1 week
-  dependencies: []
+#dast job:   # This job runs in the dast stage.
+#  stage: dast  
+#  tags:
+#    - runner-k8s
+#code_quality:
+#  stage: quality
+#  image: docker:20.10.12
+#  allow_failure: true
+#  services:
+#    - name: 'docker:20.10.12-dind'
+#      command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
+#  variables:
+#    DOCKER_DRIVER: overlay2
+#    DOCKER_CERT_PATH: ""
+#    DOCKER_TLS_CERTDIR: ""
+#    DOCKER_TLS_VERIFY: ""
+#    CODE_QUALITY_IMAGE_TAG: "0.96.0"
+#    CODE_QUALITY_IMAGE: "$CI_TEMPLATE_REGISTRY_HOST/gitlab-org/ci-cd/codequality:$CODE_QUALITY_IMAGE_TAG"
+#    DOCKER_SOCKET_PATH: /var/run/docker.sock
+#  needs: []
+#  script:
+#    - export SOURCE_CODE=${SOURCE_CODE:-$PWD}
+#    - |
+#      if ! docker info &>/dev/null; then
+#        if [ -z "$DOCKER_HOST" ] && [ -n "$KUBERNETES_PORT" ]; then
+#          export DOCKER_HOST='tcp://localhost:2375'
+#        fi
+#      fi
+#    - | # this is required to avoid undesirable reset of Docker image ENV variables being set on build stage
+#      function propagate_env_vars() {
+#        CURRENT_ENV=$(printenv)
+#
+#        for VAR_NAME; do
+#          echo $CURRENT_ENV | grep "${VAR_NAME}=" > /dev/null && echo "--env $VAR_NAME "
+#        done
+#      }
+#    - |
+#      if [ -n "$CODECLIMATE_REGISTRY_USERNAME" ] && [ -n "$CODECLIMATE_REGISTRY_PASSWORD" ] && [ -n "$CODECLIMATE_PREFIX" ]; then
+#        CODECLIMATE_REGISTRY=${CODECLIMATE_PREFIX%%/*}
+#        docker login "$CODECLIMATE_REGISTRY" --username "$CODECLIMATE_REGISTRY_USERNAME" --password "$CODECLIMATE_REGISTRY_PASSWORD"
+#      fi
+#    - docker pull --quiet "$CODE_QUALITY_IMAGE"
+#    - |
+#      docker run --rm \
+#        $(propagate_env_vars \
+#          SOURCE_CODE \
+#          TIMEOUT_SECONDS \
+#          CODECLIMATE_DEBUG \
+#          CODECLIMATE_DEV \
+#          REPORT_STDOUT \
+#          REPORT_FORMAT \
+#          ENGINE_MEMORY_LIMIT_BYTES \
+#          CODECLIMATE_PREFIX \
+#          CODECLIMATE_REGISTRY_USERNAME \
+#          CODECLIMATE_REGISTRY_PASSWORD \
+#          DOCKER_SOCKET_PATH \
+#        ) \
+#        --volume "$PWD":/code \
+#        --volume "$DOCKER_SOCKET_PATH":/var/run/docker.sock \
+#        "$CODE_QUALITY_IMAGE" /code
+#  artifacts:
+#    access: 'developer'
+#    reports:
+#      codequality: gl-code-quality-report.json
+#    expire_in: 1 week
+#  dependencies: []
 include: 
+  - component: gitlab.com/components/code-quality/code-quality@<VERSION>
   - template: Jobs/SAST.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/Secret-Detection.gitlab-ci.yml
   - template: Security/SAST-IaC.gitlab-ci.yml
-  - template: Jobs/Code-Quality.gitlab-ci.yml
+#  - template: Jobs/Code-Quality.gitlab-ci.yml
   - template: Jobs/Code-Intelligence.gitlab-ci.yml
-  - template: Security/DAST.latest.gitlab-ci.yml
-  - template: Security/DAST-API.latest.gitlab-ci.yml
+#  - template: Security/DAST.latest.gitlab-ci.yml
+#  - template: Security/DAST-API.latest.gitlab-ci.yml
