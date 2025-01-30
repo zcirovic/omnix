@@ -1,12 +1,18 @@
 stages:          # List of stages for jobs, and their order of execution
   - test
-
+  - dast
 test job:   # This job runs in the test stage.
   stage: test   
   script:
     - echo "Running tests"
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  tags:
+    - runner-k8s
+dast job:   # This job runs in the test stage.
+  stage: dast   
+  script:
+    - echo "Running tests"
   tags:
     - runner-k8s
 include: 
