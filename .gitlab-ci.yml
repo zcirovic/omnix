@@ -4,6 +4,8 @@ stages:          # List of stages for jobs, and their order of execution
   - quality
 test job:   # This job runs in the test stage.
   stage: test 
+  script:
+    - echo "alp"
   tags:
     - runner-k8s
 quality job:   # This job runs in the test stage.
