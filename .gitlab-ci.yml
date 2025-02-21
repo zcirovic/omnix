@@ -10,6 +10,8 @@ test job:   # This job runs in the test stage.
     - runner-k8s
 quality job:   # This job runs in the test stage.
   stage: quality 
+  script:
+    - echo "alp"
   tags:
     - runner-k8s
 #dast job:   # This job runs in the dast stage.
