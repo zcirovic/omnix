@@ -14,7 +14,7 @@ test job:   # This job runs in the test stage.
 dast:
   stage: dast
   dast_configuration:
-    site_profile: "test-lms"
+    site_profile: "test-store-eduvence"
     scanner_profile: "test"
 include:
   - template: DAST.gitlab-ci.yml
