@@ -1,5 +1,6 @@
 stages:          # List of stages for jobs, and their order of execution
   - test
+  - dast
 test job:   # This job runs in the test stage.
   stage: test 
   script:
@@ -10,7 +11,13 @@ test job:   # This job runs in the test stage.
     paths:
       - /tmp/job.log  # Log file to save as an artifact
     expire_in: 1 hour  # Optional: Defines how long the artifact is available
-include: 
+dast:
+  stage: dast
+  dast_configuration:
+    site_profile: "test-lms"
+    scanner_profile: "test"
+include:
+  - template: DAST.gitlab-ci.yml
   - template: Jobs/SAST.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/Secret-Detection.gitlab-ci.yml
